@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% if duplicate %}
+    <div class="alert alert-warning">You already applied to <strong>{{ job.title }}</strong>.</div>
+  {% else %}
+    <div class="alert alert-success">Application submitted to <strong>{{ job.title }}</strong>!</div>
+  {% endif %}
+  <a class="btn btn-secondary" href="{% url 'job_detail' job.pk %}">Back to job</a>
+{% endblock %}

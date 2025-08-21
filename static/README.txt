@@ -1,0 +1,1 @@
+Place your static assets (css/js/images) here if needed.

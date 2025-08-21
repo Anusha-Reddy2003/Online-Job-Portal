@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ job.title }}</h2>
+<p class="text-muted">{{ job.location }} • {{ job.get_job_type_display }} • Posted {{ job.created_at|date:"M d, Y" }}</p>
+<p>{{ job.description|linebreaks }}</p>
+{% if job.salary_min %}
+  <p><strong>Salary:</strong> ₹{{ job.salary_min }} - ₹{{ job.salary_max }}</p>
+{% endif %}
+
+{% if user.is_authenticated %}
+  {% if applied %}
+    <div class="alert alert-success">You already applied to this job.</div>
+  {% else %}
+    <h4>Apply to this job</h4>
+    <form method="post" action="{% url 'apply_to_job' job.pk %}">
+      {% csrf_token %}
+      {% if form %}{{ form.as_p }}{% else %}
+        <div class="mb-3">
+          <label class="form-label">Cover letter</label>
+          <textarea name="cover_letter" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Resume link (URL)</label>
+          <input type="url" name="resume_link" class="form-control">
+        </div>
+      {% endif %}
+      <button class="btn btn-success" type="submit">Submit Application</button>
+    </form>
+  {% endif %}
+  {% if job.company == user %}
+    <a class="btn btn-outline-secondary mt-3" href="{% url 'job_edit' job.pk %}">Edit Job</a>
+  {% endif %}
+{% else %}
+  <div class="alert alert-info">Please <a href="{% url 'login' %}">login</a> to apply.</div>
+{% endif %}
+{% endblock %}
